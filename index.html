@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Notation Scanner 🍫💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-choco: #5D4037;
+            --milk-choco: #8D6E63;
+            --soft-pink: #F8BBD0;
+            --hot-pink: #F06292;
+            --bg-cream: #FFF5F7;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(93, 64, 55, 0.1);
+            border: 5px solid var(--soft-pink);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--dark-choco);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 15px;
+            outline: none;
+            font-size: 1rem;
+            color: var(--dark-choco);
+            box-sizing: border-box;
+            transition: 0.3s;
+            margin-bottom: 1.5rem;
+        }
+
+        input:focus {
+            border-color: var(--hot-pink);
+        }
+
+        button {
+            background-color: var(--dark-choco);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--milk-choco);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        #result {
+            margin-top: 1.5rem;
+            padding: 15px;
+            border-radius: 15px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .valid {
+            background-color: #E8F5E9;
+            color: #2E7D32;
+            border: 1px solid #A5D6A7;
+        }
+
+        .invalid {
+            background-color: #FFEBEE;
+            color: #C62828;
+            border: 1px solid #EF9A9A;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Scientific Notation Scanner 🍓</h2>
+    
+    <input type="text" id="userInput" placeholder="Type here (e.g. 6.02e23)">
+
+    <button onclick="scanNow()">Scan Now!</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function scanNow() {
+        const input = document.getElementById('userInput').value;
+        const resultDiv = document.getElementById('result');
+
+        // Regex for Scientific Notation
+        const scientificRegex = /^[+-]?[0-9]+(\.[0-9]+)?[eE][+-]?[0-9]+$/;
+
+        if (input.trim() === "") {
+            resultDiv.style.display = "none";
+            return;
+        }
+
+        resultDiv.style.display = "block";
+
+        if (scientificRegex.test(input)) {
+            resultDiv.innerHTML = "✨ Success!<br>This is a Scientific Notation.";
+            resultDiv.className = "valid";
+        } else {
+            resultDiv.innerHTML = "❌ Oops!<br>Not a Scientific Notation.";
+            resultDiv.className = "invalid";
+        }
+    }
+</script>
+
+</body>
+</html>
